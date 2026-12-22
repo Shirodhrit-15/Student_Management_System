@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+
+<body>
+<div class="d-flex" id="wrapper">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <div id="page-content-wrapper">
+        <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+        <!-- Main Content -->
+        <div class="container-fluid px-4 py-4">
+            <h2 class="mb-4">Dashboard</h2>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="card bg-primary text-white h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-title mb-0">Total Students</h6>
+                                    <h2 class="my-2"
+                                        th:text="${#numbers.formatInteger(dashboard.totalStudents, 1, 'COMMA')}">0</h2>
+                                </div>
+                                <i class="bi bi-people fs-1 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-success text-white h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-title mb-0">Total Courses</h6>
+                                    <h2 class="my-2" th:text="${dashboard.totalCourses}">0</h2>
+                                </div>
+                                <i class="bi bi-book fs-1 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-info text-dark h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-title mb-0">Top Performing Courses</h6>
+                                    <h2 class="my-2"
+                                        th:text="${#strings.isEmpty(dashboard.topPerformingCourse) ? 'N/A' : dashboard.topPerformingCourse}">N/A</h2>
+                                </div>
+                                <i class="bi bi-trophy fs-1 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-secondary text-white h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="card-title mb-0">Students Enrolled This Month</h6>
+                                    <h2 class="my-2" th:text="${dashboard.enrolledThisMonth}">0</h2>
+                                </div>
+                                <i class="bi bi-person-check fs-1 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Table -->
+            <div class="card mb-4">
+                <div class="card-header bg-white">
+                    <i class="bi bi-table me-1"></i>
+                    Recent Student Registrations
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Enroll Date</th>
+                                <th>Duration</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:if="${#lists.isEmpty(dashboard.recentEnrollments)}">
+                                <td colspan="5" class="text-center text-muted py-4">No recent enrollments found.</td>
+                            </tr>
+                            <tr th:each="item : ${dashboard.recentEnrollments}">
+                                <td data-label="ID"
+                                    th:text="${item.studentId != null ? '#STU' + #numbers.formatInteger(item.studentId, 3) : 'N/A'}">#STU001</td>
+                                <td data-label="Name" th:text="${item.studentName}">John Doe</td>
+                                <td data-label="Course" th:text="${item.courseName}">Computer Science</td>
+                                <td data-label="Enroll Date"
+                                    th:text="${item.enrollmentDate != null ? item.enrollmentDate : 'N/A'}">2023-10-05</td>
+                                <td data-label="Duration"
+                                    th:text="${#strings.isEmpty(item.duration) ? 'N/A' : item.duration}">6 Months</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>

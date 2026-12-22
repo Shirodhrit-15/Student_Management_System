@@ -1,0 +1,38 @@
+# Student Management System
+
+A Spring Boot web application for managing students, courses, enrollments, and dashboard analytics with soft-deletion support and session-based authentication.
+
+## Features
+- **Dashboard:** Active student and course counts, top-performing course, distinct students enrolled this month, and the 5 most recent registrations.
+- **Students & Courses:** CRUD management with soft deletion (`active` flag).
+- **Enrollments:** Multi-course enrollment, duplicate-enrollment protection, paginated enrolled students list, and per-student enrollment details.
+- **Security & Error Handling:** Spring Security form login/logout, CSRF protection, centralized `GlobalExceptionHandler`, and a custom `error.html` page.
+
+## Tech Stack
+- Java 26 & Spring Boot (Web MVC, Data JPA / Hibernate, Security, Thymeleaf)
+- MySQL 8
+- Bootstrap 5 & Bootstrap Icons
+- Maven
+
+## Setup & Run
+1. Start MySQL 8 locally.
+2. Provide your database credentials (defaults point to `localhost:3306/sms_db` with user `root`):
+   - **Option A — Environment variables:** `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`
+   - **Option B — Local profile:** Create `src/main/resources/application-local.properties` (ignored by Git) with your `spring.datasource.*` values and run with active profile `local`.
+3. Run the app:
+   ```bash
+   # Windows
+   mvnw.cmd spring-boot:run
+
+   # macOS / Linux
+   ./mvnw spring-boot:run
+   ```
+4. Open `http://localhost:8080/dashboard` and sign in.
+
+## Main Routes
+- `/dashboard` (and `/`) — Overview metrics & recent registrations
+- `/students` — Student list & management
+- `/courses` — Course list & management
+- `/enrollments/showEnroll` — Enroll a student in courses
+- `/enrollments/enrollmentList` — Paginated enrolled students
+- `/enrollments/{studentId}` — Student enrollment details

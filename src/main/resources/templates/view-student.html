@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--/*@thymesVar id="student" type="com.managertask.student_management.dto.StudentDto"*/-->
+
+<head th:replace="~{fragments/layout :: head('View Student')}"></head>
+
+<body>
+<div class="d-flex" id="wrapper">
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <!-- Page Content -->
+    <div id="page-content-wrapper">
+        <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+        <div class="container-fluid px-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Student Details</h2>
+                <a th:href="@{/students}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Back to List
+                </a>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header bg-white">
+                    <i class="bi bi-person-lines-fill me-1"></i> Information
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Full Name:</div>
+                        <div class="col-md-9" th:text="|${student.firstName} ${student.lastName}|">John Doe</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Email Address:</div>
+                        <div class="col-md-9" th:text="${student.email}">john.doe@example.com</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Phone Number:</div>
+                        <div class="col-md-9" th:text="${student.phoneNumber}">9876543210</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Is Active:</div>
+                        <div class="col-md-9" th:text="${student.active ? 'Yes' : 'No'}">Yes</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Address:</div>
+                        <div class="col-md-9" th:text="${#strings.isEmpty(student.address) ? 'N/A' : student.address}">123 Main St</div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white">
+                    <a th:href="@{/students/{id}/edit(id=${student.id})}" class="btn btn-warning text-white">
+                        <i class="bi bi-pencil me-1"></i> Edit Student
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>

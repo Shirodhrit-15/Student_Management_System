@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--/*@thymesVar id="enrollment" type="com.managertask.student_management.dto.EnrollmentDetailsDto"*/-->
+
+<head th:replace="~{fragments/layout :: head('Enrollment Details')}">
+    <title>Enrollment Details</title>
+</head>
+
+<body>
+<div class="d-flex" id="wrapper">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <div id="page-content-wrapper">
+        <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+        <div class="container-fluid px-4 py-4">
+            <div class="bg-primary text-white rounded-3 p-4 mb-4">
+                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+                    <div>
+                        <h2 class="mb-1">Enrollment Details</h2>
+                        <p class="mb-0 opacity-75">Overview of courses, fees, and student information.</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a th:href="@{/enrollments/enrollmentList(page=0,size=3)}"
+                           class="btn btn-light text-primary fw-semibold">
+                            <i class="bi bi-arrow-left me-1"></i> Back to Enrolled Students
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Section 1 + 3: Student info and summary -->
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header bg-white">
+                            <i class="bi bi-person-badge me-1"></i> Student Information
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2"><strong>Name:</strong> <span th:text="${enrollment.studentName}">Jane Doe</span></p>
+                            <p class="mb-2"><strong>Email:</strong> <span th:text="${enrollment.email}">jane@example.com</span></p>
+                            <div class="p-3 bg-light border rounded">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Total Courses</span>
+                                    <strong th:text="${enrollment.totalCourses}">3</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Total Fee</span>
+                                    <strong th:text="'Rs.' + ${#numbers.formatDecimal(enrollment.totalFee, 1, 'COMMA', 2, 'POINT')}">Rs.3,000.00</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Courses table -->
+                <div class="col-lg-8">
+                    <div class="card h-100">
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-journal-check me-1"></i> Enrolled Courses</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead>
+                                    <tr>
+                                        <th>Course Name</th>
+                                        <th>Description</th>
+                                        <th class="text-end">Fee</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:if="${#lists.isEmpty(enrollment.courses)}">
+                                        <td colspan="3" class="text-center text-muted py-4">No active courses found for this student.</td>
+                                    </tr>
+                                    <tr th:each="course : ${enrollment.courses}">
+                                        <td data-label="Course Name" th:text="${course.courseName}">Web Development</td>
+                                        <td data-label="Description"
+                                            th:text="${#strings.isEmpty(course.description) ? 'N/A' : course.description}">
+                                            Build responsive websites and apps.
+                                        </td>
+                                        <td data-label="Fee" class="text-end"
+                                            th:text="'Rs.' + ${#numbers.formatDecimal(course.fees, 1, 'COMMA', 2, 'POINT')}">Rs.1,200.00</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>

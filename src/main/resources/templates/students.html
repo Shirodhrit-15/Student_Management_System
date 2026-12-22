@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Students')}"></head>
+
+<body>
+<div class="d-flex" id="wrapper">
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <!-- Page Content -->
+    <div id="page-content-wrapper">
+        <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+        <div class="container-fluid px-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Students</h2>
+                <a th:href="@{/students/new}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i> Add New Student
+                </a>
+            </div>
+
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show py-2 small" role="alert">
+                <span th:text="${successMessage}"></span>
+                <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${message}" class="alert alert-warning py-2 small" role="alert" th:text="${message}"></div>
+
+            <div class="card mb-4">
+                <div class="card-header bg-white">
+                    <i class="bi bi-table me-1"></i> Student List
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:if="${students.isEmpty()}">
+                                <td colspan="5" class="text-center text-muted py-4">No students found.</td>
+                            </tr>
+                            <tr th:each="student : ${students.content}" th:with="studentId=${student.id}">
+                                <td data-label="ID" th:text="${student.id}"></td>
+                                <td data-label="Name" th:text="|${student.firstName} ${student.lastName}|"></td>
+                                <td data-label="Email" th:text="${student.email}"></td>
+                                <td data-label="Phone" th:text="${student.phoneNumber}"></td>
+                                <td data-label="Actions">
+                                    <a th:href="@{/students/{id}(id=${studentId})}"
+                                       class="btn btn-sm btn-info text-white me-1" title="View">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a th:href="@{/students/{id}/edit(id=${studentId})}"
+                                       class="btn btn-sm btn-warning text-white me-1" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <nav aria-label="Student pagination"
+                         th:if="${students.totalPages > 0}"
+                         th:with="prevPage=${students.number - 1}, nextPage=${students.number + 1}, pageSize=${students.size}, lastPage=${students.totalPages - 1}">
+                        <ul class="pagination justify-content-end mb-0">
+                            <li class="page-item" th:classappend="${students.first} ? 'disabled'">
+                                <a class="page-link"
+                                   th:href="@{/students(page=${prevPage}, size=${pageSize})}">Previous</a>
+                            </li>
+
+                            <li class="page-item"
+                                th:each="i : ${#numbers.sequence(0, lastPage)}"
+                                th:classappend="${i == students.number} ? 'active'">
+                                <a class="page-link"
+                                   th:href="@{/students(page=${i}, size=${pageSize})}"
+                                   th:text="${i + 1}"></a>
+                            </li>
+
+                            <li class="page-item" th:classappend="${students.last} ? 'disabled'">
+                                <a class="page-link"
+                                   th:href="@{/students(page=${nextPage}, size=${pageSize})}">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+
+</html>
